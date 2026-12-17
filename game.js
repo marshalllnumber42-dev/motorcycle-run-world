@@ -20,7 +20,32 @@ cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function box(parent,pos,size,color){const e=document.createElement('a-box');e.setAttribute('position',pos);e.setAttribute('width',size[0]);e.setAttribute('height',size[1]);e.setAttribute('depth',size[2]);e.setAttribute('color',color);parent.appendChild(e);return e}
-for(let z=-12;z>-480;z-=12){box(lines,'0 0.09 '+z,[0.13,0.035,5],'#f4f0d0')}
+// Multi-route road system: sweeping bends, junctions and side streets.
+const roadSegments=[];
+const roadCenter=z=>8.5*Math.sin(z/72)+3.2*Math.sin(z/31);
+const roadHeading=z=>-Math.atan((roadCenter(z+1)-roadCenter(z-1))/2)*180/Math.PI;
+function makeRoadSegment(z){
+ const group=document.createElement('a-entity');
+ group.setAttribute('position',roadCenter(z)+' 0 '+z);
+ group.setAttribute('rotation','0 '+roadHeading(z)+' 0');
+ box(group,'0 -0.015 0',[12,0.16,10],'#252a33');
+ box(group,'-5.85 0.075 0',[0.18,0.035,10],'#e9e5d8');
+ box(group,'5.85 0.075 0',[0.18,0.035,10],'#e9e5d8');
+ box(group,'0 0.085 0',[0.14,0.035,4.2],'#f5edc7');
+ lines.appendChild(group);roadSegments.push(group);return group;
+}
+for(let z=-5;z>=-500;z-=10)makeRoadSegment(z);
+// Four side-road junctions make the route feel like a connected city map.
+const junctions=[];
+for(let i=0;i<4;i++){
+ const z=-95-i*105,side=i%2===0?1:-1;
+ const j=document.createElement('a-entity');
+ j.setAttribute('position',(roadCenter(z)+side*13)+' 0 '+z);
+ j.setAttribute('rotation','0 0 0');
+ box(j,(side*-7)+' -0.01 0',[14,0.13,8],'#292e37');
+ for(let k=0;k<5;k++)box(j,(side*-13)+' 0.08 '+(-3.2+k*1.5),[0.65,0.035,0.32],'#f0f0ed');
+ lines.appendChild(j);junctions.push(j);
+}
 const treeColors=['#246b35','#2e7d32','#356f3b'];
 for(let z=-15;z>-480;z-=18){for(const side of [-1,1]){const t=document.createElement('a-cone');t.setAttribute('position',(side*(9+Math.random()*7))+' 1.8 '+(z-Math.random()*8));t.setAttribute('radius-bottom','1.1');t.setAttribute('radius-top','0.05');t.setAttribute('height','3.6');t.setAttribute('color',treeColors[Math.floor(Math.random()*treeColors.length)]);scenery.appendChild(t)}}
 // Small roadside towns alternate with open countryside.
@@ -147,7 +172,13 @@ function tick(now){
  if(earnedMiles>0){paidMiles+=earnedMiles;coins+=earnedMiles*10;saveShop();}
  cars.forEach(c=>{const q=c.object3D.position;q.z+=travel;if(q.z>7){q.z=-330-Math.random()*120;q.x=[-3.8,0,3.8][Math.floor(Math.random()*3)]}});
  // Scroll road markings and scenery toward the rider, then recycle them ahead.
- [lines,scenery].forEach(group=>Array.from(group.children).forEach(obj=>{obj.object3D.position.z+=travel;if(obj.object3D.position.z>18)obj.object3D.position.z-=500}));
+ roadSegments.forEach(segment=>{
+ const p=segment.object3D.position;p.z+=travel;
+ if(p.z>5)p.z-=500;
+ p.x=roadCenter(p.z);segment.object3D.rotation.y=roadHeading(p.z)*Math.PI/180;
+});
+junctions.forEach(j=>{j.object3D.position.z+=travel;if(j.object3D.position.z>12)j.object3D.position.z-=420;j.object3D.position.x=roadCenter(j.object3D.position.z)+(junctions.indexOf(j)%2===0?13:-13)});
+Array.from(scenery.children).forEach(obj=>{obj.object3D.position.z+=travel;if(obj.object3D.position.z>18)obj.object3D.position.z-=500});
  speedText.textContent=Math.round(state.speed);distanceText.textContent=state.distance.toFixed(1)+' mi';
  requestAnimationFrame(tick);
 }
