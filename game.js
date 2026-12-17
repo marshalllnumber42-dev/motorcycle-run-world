@@ -3,9 +3,12 @@ const state={speed:0,distance:0,steer:0,gas:false,brake:false,rearBrake:false,le
 const vipPrices={gold:100000,neon:200000,carbon:500000,ice:100000,purple:200000,flame:500000};
 const bikeColors={red:'#c62828',blue:'#1565c0',black:'#20252b',gold:'#e0ad25',neon:'#39ff88',carbon:'#555b66',ice:'#a9e9ff',purple:'#9c45d8',flame:'#ff542e'};
 const weeklyCatalog=[['gold','neon','carbon'],['ice','purple','flame']];
-const weekNumber=Math.floor(Date.now()/604800000);
-const featuredBikes=weeklyCatalog[weekNumber%weeklyCatalog.length];
-const nextRotation=new Date((weekNumber+1)*604800000);
+const todayUTC=new Date();
+const mondayUTC=new Date(Date.UTC(todayUTC.getUTCFullYear(),todayUTC.getUTCMonth(),todayUTC.getUTCDate()));
+const daysSinceMonday=(mondayUTC.getUTCDay()+6)%7;
+mondayUTC.setUTCDate(mondayUTC.getUTCDate()-daysSinceMonday);
+const weekNumber=Math.floor(mondayUTC.getTime()/604800000);
+const featuredBikes=weeklyCatalog[((weekNumber%weeklyCatalog.length)+weeklyCatalog.length)%weeklyCatalog.length];
 const weeklyHeading=document.querySelector('.weekly-heading');
 if(weeklyHeading)weeklyHeading.textContent="THIS WEEK'S VIP BIKES · ROTATES MONDAYS";
 let coins=Number(localStorage.getItem('mrwCoins')||0);if(!Number.isFinite(coins)||coins<0)coins=0;
