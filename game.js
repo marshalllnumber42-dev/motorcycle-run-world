@@ -19,7 +19,31 @@ cameraToggle.textContent='FIRST PERSON';
 cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.setAttribute('camera','active',!thirdPerson);thirdCamera.setAttribute('camera','active',thirdPerson);cockpit.setAttribute('visible',!thirdPerson);cameraToggle.textContent=thirdPerson?'FIRST PERSON':'THIRD PERSON'});
 ;
 
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+const tutorialButton=document.querySelector("#tutorial-button");
+const tutorialPanels=[document.querySelector("#tutorial-panel-first"),document.querySelector("#tutorial-panel-third")];
+const tutorialMessage=document.querySelector("#tutorial-message");
+const tutorialSteps=[
+ {text:"RIGHT TRIGGER: ACCELERATE",speech:"Welcome to Motorcycle Run World. Squeeze the trigger on your right controller to accelerate."},
+ {text:"LEFT TRIGGER: BRAKE",speech:"Squeeze the trigger on your left controller to brake and slow down."},
+ {text:"LEFT THUMBSTICK: STEER",speech:"Tilt the left thumbstick left or right to steer your motorcycle."},
+ {text:"YOU'RE READY. ENJOY THE RIDE!",speech:"That's all you need to get started. Ride carefully and enjoy the city!"}
+];
+let tutorialIndex=0;
+function showTutorialStep(){
+ const step=tutorialSteps[tutorialIndex];
+ tutorialPanels.forEach(panel=>{if(panel)panel.setAttribute("visible",true);});
+ if(tutorialMessage)tutorialMessage.setAttribute("value",step.text);
+ if("speechSynthesis" in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(step.speech);utterance.rate=0.94;window.speechSynthesis.speak(utterance);}
+}
+function advanceTutorial(){
+ tutorialIndex++;
+ if(tutorialIndex>=tutorialSteps.length){tutorialPanels.forEach(panel=>{if(panel)panel.setAttribute("visible",false);});if("speechSynthesis" in window)window.speechSynthesis.cancel();tutorialIndex=0;return;}
+ showTutorialStep();
+}
+tutorialButton.addEventListener("click",()=>{tutorialIndex=0;showTutorialStep();});
+window.addEventListener("keydown",e=>{if(e.code==="Enter"&&tutorialPanels.some(p=>p&&p.getAttribute("visible")))advanceTutorial();});
+\nconst clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function box(parent,pos,size,color){const e=document.createElement('a-box');e.setAttribute('position',pos);e.setAttribute('width',size[0]);e.setAttribute('height',size[1]);e.setAttribute('depth',size[2]);e.setAttribute('color',color);parent.appendChild(e);return e}
 // Multi-route road system: sweeping bends, junctions and side streets.
 const roadSegments=[];
@@ -155,12 +179,17 @@ function tick(now){
  const dt=Math.min((now-previous)/1000,0.05);previous=now;
  // Quest Touch left trigger acts as the motorcycle's rear brake.
  const xrSession=scene.renderer&&scene.renderer.xr?scene.renderer.xr.getSession():null;
- state.rearBrake=false;
+ state.rearBrake=false;state.left=false;state.right=false;
  if(xrSession){
   for(const source of xrSession.inputSources){
-   if(source.handedness==='left'&&source.gamepad&&source.gamepad.buttons[0]){
-    state.rearBrake=source.gamepad.buttons[0].pressed||source.gamepad.buttons[0].value>0.15;
+   if(!source.gamepad)continue;
+   const buttons=source.gamepad.buttons||[];
+   if(source.handedness==='left'){
+    state.rearBrake=!!(buttons[0]&&(buttons[0].pressed||buttons[0].value>0.15));
+    const axes=source.gamepad.axes||[];
+    if(axes.length>=2){state.left=axes[0]<-0.22;state.right=axes[0]>0.22;}
    }
+   if(source.handedness==='right')state.gas=!!(buttons[0]&&(buttons[0].pressed||buttons[0].value>0.15));
   }
  }
  state.speed+=(state.gas?95:0)*dt;
