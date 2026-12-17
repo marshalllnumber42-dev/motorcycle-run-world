@@ -20,30 +20,6 @@ cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.
 ;
 
 
-const tutorialButton=document.querySelector("#tutorial-button");
-const tutorialPanels=[document.querySelector("#tutorial-panel-first"),document.querySelector("#tutorial-panel-third")];
-const tutorialMessages=[document.querySelector("#tutorial-message"),document.querySelector("#tutorial-message-third")];
-const tutorialSteps=[
- {text:"TWIST RIGHT GRIP: THROTTLE",speech:"Welcome to Motorcycle Run World. Hold the right controller like a motorcycle handlebar and twist your wrist to roll on the throttle. Twist it back to slow down."},
- {text:"LEFT TRIGGER: BRAKE",speech:"Squeeze the trigger on your left controller to brake and slow down."},
- {text:"LEFT THUMBSTICK: STEER",speech:"Tilt the left thumbstick left or right to steer your motorcycle."},
- {text:"YOU'RE READY. ENJOY THE RIDE!",speech:"That's all you need to get started. Ride carefully and enjoy the city!"}
-];
-let tutorialIndex=0;
-function showTutorialStep(){
- const step=tutorialSteps[tutorialIndex];
- tutorialPanels.forEach(panel=>{if(panel)panel.setAttribute("visible",true);});
- tutorialMessages.forEach(el=>{if(el)el.setAttribute("value",step.text);});
- if("speechSynthesis" in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(step.speech);utterance.rate=0.94;window.speechSynthesis.speak(utterance);}
-}
-function advanceTutorial(){
- tutorialIndex++;
- if(tutorialIndex>=tutorialSteps.length){tutorialPanels.forEach(panel=>{if(panel)panel.setAttribute("visible",false);});if("speechSynthesis" in window)window.speechSynthesis.cancel();tutorialIndex=0;return;}
- showTutorialStep();
-}
-if(tutorialButton)tutorialButton.addEventListener("click",()=>{tutorialIndex=0;showTutorialStep();});
-window.addEventListener("keydown",e=>{if(e.code==="Enter"&&tutorialPanels.some(p=>p&&p.getAttribute("visible")))advanceTutorial();});
-
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function box(parent,pos,size,color){const e=document.createElement('a-box');e.setAttribute('position',pos);e.setAttribute('width',size[0]);e.setAttribute('height',size[1]);e.setAttribute('depth',size[2]);e.setAttribute('color',color);parent.appendChild(e);return e}
 // Multi-route road system: sweeping bends, junctions and side streets.
