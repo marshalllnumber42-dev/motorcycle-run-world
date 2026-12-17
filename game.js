@@ -2,6 +2,14 @@
 const state={speed:0,distance:0,steer:0,gas:false,brake:false,left:false,right:false};
 const bike=document.querySelector('#bike'),rig=document.querySelector('#camera-rig'),traffic=document.querySelector('#traffic'),lines=document.querySelector('#road-lines'),scenery=document.querySelector('#scenery');
 const speedText=document.querySelector('#speed'),distanceText=document.querySelector('#distance');
+const firstCamera=document.querySelector('#first-camera'),thirdCamera=document.querySelector('#third-camera'),cockpit=document.querySelector('#cockpit');
+const cameraToggle=document.querySelector('#camera-toggle'),garage=document.querySelector('#garage'),garageOpen=document.querySelector('#garage-open'),rideButton=document.querySelector('#ride-button'),bikeBody=document.querySelector('#bike-body');
+let thirdPerson=false;
+cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.setAttribute('camera','active',!thirdPerson);thirdCamera.setAttribute('camera','active',thirdPerson);cockpit.setAttribute('visible',!thirdPerson);cameraToggle.textContent=thirdPerson?'FIRST PERSON':'THIRD PERSON'});
+garageOpen.addEventListener('click',()=>{garage.classList.remove('hidden');state.gas=false;state.brake=false});
+rideButton.addEventListener('click',()=>garage.classList.add('hidden'));
+document.querySelectorAll('[data-bike]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-bike]').forEach(b=>b.classList.remove('selected'));button.classList.add('selected');const colors={red:'#c62828',blue:'#1565c0',black:'#20252b'};bikeBody.setAttribute('color',colors[button.dataset.bike])}));
+
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function box(parent,pos,size,color){const e=document.createElement('a-box');e.setAttribute('position',pos);e.setAttribute('width',size[0]);e.setAttribute('height',size[1]);e.setAttribute('depth',size[2]);e.setAttribute('color',color);parent.appendChild(e);return e}
 for(let z=-12;z>-480;z-=12){box(lines,'0 0.09 '+z,[0.13,0.035,5],'#f4f0d0')}
