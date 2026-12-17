@@ -1,7 +1,8 @@
 (() => {
-const state={speed:0,distance:0,steer:0,gas:false,brake:false,left:false,right:false};
+const state={speed:0,distance:0,steer:0,gas:false,brake:false,rearBrake:false,left:false,right:false};
 const bike=document.querySelector('#bike'),rig=document.querySelector('#camera-rig'),traffic=document.querySelector('#traffic'),lines=document.querySelector('#road-lines'),scenery=document.querySelector('#scenery');
 const speedText=document.querySelector('#speed'),distanceText=document.querySelector('#distance');
+const scene=document.querySelector('a-scene');
 const firstCamera=document.querySelector('#first-camera'),thirdCamera=document.querySelector('#third-camera'),cockpit=document.querySelector('#cockpit');
 const cameraToggle=document.querySelector('#camera-toggle'),garage=document.querySelector('#garage'),garageOpen=document.querySelector('#garage-open'),rideButton=document.querySelector('#ride-button'),bikeBody=document.querySelector('#bike-body');
 let thirdPerson=false;
@@ -50,7 +51,19 @@ window.addEventListener('blur',()=>{Object.keys(state).forEach(k=>{if(typeof sta
 let previous=performance.now();
 function tick(now){
  const dt=Math.min((now-previous)/1000,0.05);previous=now;
- state.speed+=(state.gas?34:0)*dt;state.speed-=(state.brake?85:9)*dt;state.speed=clamp(state.speed,0,150);
+ // Quest Touch left trigger acts as the motorcycle's rear brake.
+ const xrSession=scene.renderer&&scene.renderer.xr?scene.renderer.xr.getSession():null;
+ state.rearBrake=false;
+ if(xrSession){
+  for(const source of xrSession.inputSources){
+   if(source.handedness==='left'&&source.gamepad&&source.gamepad.buttons[0]){
+    state.rearBrake=source.gamepad.buttons[0].pressed||source.gamepad.buttons[0].value>0.15;
+   }
+  }
+ }
+ state.speed+=(state.gas?34:0)*dt;
+ const brakingForce=(state.brake?85:0)+(state.rearBrake?38:0);
+ state.speed-=(brakingForce||9)*dt;state.speed=clamp(state.speed,0,150);
  const input=(state.right?1:0)-(state.left?1:0);state.steer+=(input-state.steer)*Math.min(1,dt*5);
  const p=bike.object3D.position;p.x=clamp(p.x+state.steer*(state.speed/150)*8*dt,-4.6,4.6);bike.object3D.rotation.z=-state.steer*0.18;rig.object3D.position.x=p.x*0.55;
  const travel=state.speed*0.18*dt;state.distance+=travel/1609;
