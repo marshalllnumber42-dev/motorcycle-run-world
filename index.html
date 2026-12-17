@@ -1,10 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"><title>Motorcycle Run World</title><link rel="stylesheet" href="style.css"><script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script><script defer src="game.js"></script></head>
-<body><div id="hud"><div class="brand">MOTORCYCLE RUN WORLD</div><div class="stats"><span id="speed">0</span><small> MPH</small><span id="distance">0.0 mi</span></div><div id="message">W / ↑ accelerate · S / ↓ brake · A D / ← → steer</div></div>
-<div id="controls"><button id="left">◀</button><button id="brake">BRAKE</button><button id="gas">GAS</button><button id="right">▶</button></div>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Motorcycle Run World</title><link rel="stylesheet" href="style.css">
+<script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script><script defer src="game.js"></script>
+</head>
+<body>
+<div id="hud"><div class="brand">MOTORCYCLE RUN WORLD</div><div class="stats"><span id="speed">0</span><small> MPH</small><span id="distance">0.0 mi</span></div><div id="message">FIRST-PERSON RIDE · W / ↑ GAS · S / ↓ BRAKE · A D / ← → STEER</div></div>
+<div id="controls"><button id="left" aria-label="Steer left">◀</button><button id="brake">BRAKE</button><button id="gas">GAS</button><button id="right" aria-label="Steer right">▶</button></div>
 <a-scene embedded renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true" background="color: #8bc8ed">
-<a-sky color="#8bc8ed"></a-sky><a-entity light="type: ambient; intensity: 0.8"></a-entity><a-entity light="type: directional; intensity: 0.8" position="-5 10 5"></a-entity>
-<a-plane rotation="-90 0 0" width="200" height="500" color="#477d3b" position="0 -0.04 -180"></a-plane><a-box position="0 0 -180" width="12" height="0.12" depth="500" color="#30343a"></a-box><a-box position="-6.1 0.08 -180" width="0.18" height="0.04" depth="500" color="#f4f0d0"></a-box><a-box position="6.1 0.08 -180" width="0.18" height="0.04" depth="500" color="#f4f0d0"></a-box>
+<a-sky color="#8bc8ed"></a-sky>
+<a-entity light="type: ambient; intensity: 0.8"></a-entity><a-entity light="type: directional; intensity: 0.8" position="-5 10 5"></a-entity>
+<a-plane rotation="-90 0 0" width="200" height="0.12" color="#477d3b" position="0 -0.12 -180"></a-plane>
+<a-box position="0 0 -180" width="12" height="0.12" depth="500" color="#30343a"></a-box>
+<a-box position="-6.1 0.08 -180" width="0.18" height="0.04" depth="500" color="#f4f0d0"></a-box><a-box position="6.1 0.08 -180" width="0.18" height="0.04" depth="500" color="#f4f0d0"></a-box>
 <a-entity id="road-lines"></a-entity><a-entity id="scenery"></a-entity><a-entity id="traffic"></a-entity>
-<a-entity id="bike"><a-cylinder position="0 0.48 0.55" rotation="90 0 0" radius="0.34" height="0.16" color="#17191d"></a-cylinder><a-cylinder position="0 0.48 -0.62" rotation="90 0 0" radius="0.34" height="0.16" color="#17191d"></a-cylinder><a-box position="0 0.85 -0.05" width="0.48" height="0.32" depth="0.9" color="#c62828"></a-box><a-box position="0 1.05 -0.38" width="0.34" height="0.12" depth="0.34" color="#242a33"></a-box></a-entity>
-<a-entity id="camera-rig" position="0 1.65 2.1"><a-camera wasd-controls-enabled="false"><a-entity position="0 -0.32 -0.65"><a-box position="-0.42 0 0" width="0.48" height="0.07" depth="0.08" color="#20252b"></a-box><a-box position="0.42 0 0" width="0.48" height="0.07" depth="0.08" color="#20252b"></a-box></a-entity></a-camera></a-entity></a-scene></body></html>
+<a-entity id="bike"><a-cylinder position="0 0.48 0.55" rotation="90 0 0" radius="0.34" height="0.16" color="#17191d"></a-cylinder><a-cylinder position="0 0.48 -0.62" rotation="90 0 0" radius="0.34" height="0.16" color="#17191d"></a-cylinder><a-box position="0 0.85 -0.05" width="0.48" height="0.32" depth="0.9" color="#c62828"></a-box></a-entity>
+<a-entity id="camera-rig" position="0 1.65 2.1">
+<a-camera wasd-controls-enabled="false">
+<a-entity position="0 -0.38 -0.62">
+<a-cylinder position="0 0 0" rotation="0 0 90" radius="0.045" height="1.15" color="#252a30"></a-cylinder>
+<a-cylinder position="-0.53 0 0" rotation="0 0 90" radius="0.065" height="0.2" color="#111820"></a-cylinder><a-cylinder position="0.53 0 0" rotation="0 0 90" radius="0.065" height="0.2" color="#111820"></a-cylinder>
+<a-box position="0 -0.12 -0.16" width="0.34" height="0.12" depth="0.22" color="#20252b"></a-box>
+<a-box position="-0.48 0.17 -0.03" width="0.06" height="0.32" depth="0.06" color="#33383d"></a-box><a-box position="0.48 0.17 -0.03" width="0.06" height="0.32" depth="0.06" color="#33383d"></a-box>
+<a-box position="-0.48 0.34 -0.03" width="0.22" height="0.15" depth="0.08" color="#20252b"></a-box><a-box position="0.48 0.34 -0.03" width="0.22" height="0.15" depth="0.08" color="#20252b"></a-box>
+</a-entity>
+</a-camera></a-entity>
+</a-scene>
+</body></html>
