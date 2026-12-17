@@ -10,6 +10,11 @@ const scene=document.querySelector('a-scene');
 const firstCamera=document.querySelector('#first-camera'),thirdCamera=document.querySelector('#third-camera'),cockpit=document.querySelector('#cockpit');
 const cameraToggle=document.querySelector('#camera-toggle');
 let thirdPerson=true;
+let paidMiles=0;
+firstCamera.setAttribute('camera','active',false);
+thirdCamera.setAttribute('camera','active',true);
+cockpit.setAttribute('visible',false);
+cameraToggle.textContent='FIRST PERSON';
 cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.setAttribute('camera','active',!thirdPerson);thirdCamera.setAttribute('camera','active',thirdPerson);cockpit.setAttribute('visible',!thirdPerson);cameraToggle.textContent=thirdPerson?'FIRST PERSON':'THIRD PERSON'});
 ;
 
