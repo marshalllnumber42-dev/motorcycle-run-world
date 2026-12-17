@@ -9,7 +9,7 @@ const speedText=document.querySelector('#speed'),distanceText=document.querySele
 const scene=document.querySelector('a-scene');
 const firstCamera=document.querySelector('#first-camera'),thirdCamera=document.querySelector('#third-camera'),cockpit=document.querySelector('#cockpit');
 const cameraToggle=document.querySelector('#camera-toggle');
-let thirdPerson=false;
+let thirdPerson=true;
 cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.setAttribute('camera','active',!thirdPerson);thirdCamera.setAttribute('camera','active',thirdPerson);cockpit.setAttribute('visible',!thirdPerson);cameraToggle.textContent=thirdPerson?'FIRST PERSON':'THIRD PERSON'});
 ;
 
@@ -63,12 +63,12 @@ function tick(now){
    }
   }
  }
- state.speed+=(state.gas?34:0)*dt;
+ state.speed+=(state.gas?95:0)*dt;
  const brakingForce=(state.brake?85:0)+(state.rearBrake?38:0);
- state.speed-=(brakingForce||9)*dt;state.speed=clamp(state.speed,0,150);
+ state.speed-=(brakingForce||3)*dt;state.speed=clamp(state.speed,0,150);
  const input=(state.right?1:0)-(state.left?1:0);state.steer+=(input-state.steer)*Math.min(1,dt*5);
  const p=bike.object3D.position;p.x=clamp(p.x+state.steer*(state.speed/150)*8*dt,-4.6,4.6);bike.object3D.rotation.z=-state.steer*0.18;rig.object3D.position.x=p.x*0.55;
- const travel=state.speed*0.18*dt;state.distance+=travel/1609;
+ const travel=state.speed*0.9*dt;state.distance+=travel/1609;
  const earnedMiles=Math.floor(state.distance)-paidMiles;
  if(earnedMiles>0){paidMiles+=earnedMiles;coins+=earnedMiles*10;saveShop();}
  cars.forEach(c=>{const q=c.object3D.position;q.z+=travel;if(q.z>7){q.z=-330-Math.random()*120;q.x=[-3.8,0,3.8][Math.floor(Math.random()*3)]}});
