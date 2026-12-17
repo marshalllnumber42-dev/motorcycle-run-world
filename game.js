@@ -22,7 +22,7 @@ cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.
 
 const tutorialButton=document.querySelector("#tutorial-button");
 const tutorialPanels=[document.querySelector("#tutorial-panel-first"),document.querySelector("#tutorial-panel-third")];
-const tutorialMessage=document.querySelector("#tutorial-message");
+const tutorialMessages=[document.querySelector("#tutorial-message"),document.querySelector("#tutorial-message-third")];
 const tutorialSteps=[
  {text:"RIGHT TRIGGER: ACCELERATE",speech:"Welcome to Motorcycle Run World. Squeeze the trigger on your right controller to accelerate."},
  {text:"LEFT TRIGGER: BRAKE",speech:"Squeeze the trigger on your left controller to brake and slow down."},
@@ -33,7 +33,7 @@ let tutorialIndex=0;
 function showTutorialStep(){
  const step=tutorialSteps[tutorialIndex];
  tutorialPanels.forEach(panel=>{if(panel)panel.setAttribute("visible",true);});
- if(tutorialMessage)tutorialMessage.setAttribute("value",step.text);
+ tutorialMessages.forEach(el=>{if(el)el.setAttribute("value",step.text);});
  if("speechSynthesis" in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(step.speech);utterance.rate=0.94;window.speechSynthesis.speak(utterance);}
 }
 function advanceTutorial(){
