@@ -1,5 +1,14 @@
 (() => {
 const state={speed:0,distance:0,steer:0,gas:false,brake:false,rearBrake:false,left:false,right:false};
+const vipPrices={gold:1500,neon:2500,carbon:4000};
+const bikeColors={red:'#c62828',blue:'#1565c0',black:'#20252b',gold:'#e0ad25',neon:'#39ff88',carbon:'#555b66'};
+let coins=Number(localStorage.getItem('mrwCoins')||0);if(!Number.isFinite(coins)||coins<0)coins=0;
+let ownedBikes=JSON.parse(localStorage.getItem('mrwOwnedBikes')||'["red","blue","black"]');
+let selectedBike='red',paidMiles=0;
+const coinText=document.querySelector('#coins'),garageCoins=document.querySelector('#garage-coins'),shopMessage=document.querySelector('#shop-message');
+function saveShop(){localStorage.setItem('mrwCoins',String(coins));localStorage.setItem('mrwOwnedBikes',JSON.stringify(ownedBikes));coinText.textContent=Math.floor(coins).toLocaleString();garageCoins.textContent=Math.floor(coins).toLocaleString();}
+function refreshBikeButtons(){document.querySelectorAll('[data-bike]').forEach(button=>{const id=button.dataset.bike,price=vipPrices[id],owned=ownedBikes.includes(id);button.classList.toggle('selected',id===selectedBike);button.classList.toggle('locked',!!price&&!owned);if(price)button.textContent=owned?id.toUpperCase()+' VIP · OWNED':id.toUpperCase()+' VIP · '+price.toLocaleString();});}
+saveShop();
 const bike=document.querySelector('#bike'),rig=document.querySelector('#camera-rig'),traffic=document.querySelector('#traffic'),lines=document.querySelector('#road-lines'),scenery=document.querySelector('#scenery');
 const speedText=document.querySelector('#speed'),distanceText=document.querySelector('#distance');
 const scene=document.querySelector('a-scene');
@@ -9,7 +18,15 @@ let thirdPerson=false;
 cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.setAttribute('camera','active',!thirdPerson);thirdCamera.setAttribute('camera','active',thirdPerson);cockpit.setAttribute('visible',!thirdPerson);cameraToggle.textContent=thirdPerson?'FIRST PERSON':'THIRD PERSON'});
 garageOpen.addEventListener('click',()=>{garage.classList.remove('hidden');state.gas=false;state.brake=false});
 rideButton.addEventListener('click',()=>garage.classList.add('hidden'));
-document.querySelectorAll('[data-bike]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-bike]').forEach(b=>b.classList.remove('selected'));button.classList.add('selected');const colors={red:'#c62828',blue:'#1565c0',black:'#20252b'};bikeBody.setAttribute('color',colors[button.dataset.bike])}));
+document.querySelectorAll('[data-bike]').forEach(button=>button.addEventListener('click',()=>{
+ const id=button.dataset.bike,price=vipPrices[id]||0;
+ if(!ownedBikes.includes(id)){
+  if(coins<price){shopMessage.textContent='You need '+(price-coins).toLocaleString()+' more coins to unlock this VIP bike.';return;}
+  coins-=price;ownedBikes.push(id);saveShop();shopMessage.textContent='VIP bike unlocked! It is now yours.';
+ }
+ selectedBike=id;bikeBody.setAttribute('color',bikeColors[id]);refreshBikeButtons();
+}));
+refreshBikeButtons();
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function box(parent,pos,size,color){const e=document.createElement('a-box');e.setAttribute('position',pos);e.setAttribute('width',size[0]);e.setAttribute('height',size[1]);e.setAttribute('depth',size[2]);e.setAttribute('color',color);parent.appendChild(e);return e}
@@ -67,6 +84,8 @@ function tick(now){
  const input=(state.right?1:0)-(state.left?1:0);state.steer+=(input-state.steer)*Math.min(1,dt*5);
  const p=bike.object3D.position;p.x=clamp(p.x+state.steer*(state.speed/150)*8*dt,-4.6,4.6);bike.object3D.rotation.z=-state.steer*0.18;rig.object3D.position.x=p.x*0.55;
  const travel=state.speed*0.18*dt;state.distance+=travel/1609;
+ const earnedMiles=Math.floor(state.distance)-paidMiles;
+ if(earnedMiles>0){paidMiles+=earnedMiles;coins+=earnedMiles*10;saveShop();}
  cars.forEach(c=>{const q=c.object3D.position;q.z+=travel;if(q.z>7){q.z=-330-Math.random()*120;q.x=[-3.8,0,3.8][Math.floor(Math.random()*3)]}});
  // Scroll road markings and scenery toward the rider, then recycle them ahead.
  [lines,scenery].forEach(group=>Array.from(group.children).forEach(obj=>{obj.object3D.position.z+=travel;if(obj.object3D.position.z>18)obj.object3D.position.z-=500}));
