@@ -42,6 +42,35 @@ for(let town=0;town<4;town++){
  box(station,'0 2.1 0',[8,4.2,6],'#e5dfd1');box(station,'0 4.35 0',[8.4,.35,6.4],'#c62828');
  box(station,'0 1.4 3.08',[2.4,1.1,.08],'#315d83');scenery.appendChild(station);
 }
+// Suburban outskirts: dry hills, low homes, palms, streetlights and roadside fences.
+const hillColors=['#71834b','#87935a','#667b4a'];
+for(let i=0;i<18;i++){
+ const hill=document.createElement('a-sphere');
+ hill.setAttribute('position',(i%2?-1:1)*(38+Math.random()*34)+' '+(2+Math.random()*5)+' '+(-i*31-25));
+ hill.setAttribute('scale',(18+Math.random()*16)+' '+(8+Math.random()*8)+' '+(22+Math.random()*18));
+ hill.setAttribute('color',hillColors[i%hillColors.length]);scenery.appendChild(hill);
+}
+const houseWalls=['#d9c7a7','#c9b99e','#e2d9c8','#b9b5a6'];
+for(let i=0;i<20;i++){
+ const side=i%2?-1:1,z=-28-i*23,x=side*(19+Math.random()*9);
+ const home=document.createElement('a-entity');home.setAttribute('position',x+' 0 '+z);
+ const w=6+Math.random()*3,h=3.2+Math.random()*1.3,d=6+Math.random()*3;
+ box(home,'0 '+(h/2)+' 0',[w,h,d],houseWalls[i%houseWalls.length]);
+ const roof=box(home,'0 '+(h+0.45)+' 0',[w+0.7,0.8,d+0.7],i%3===0?'#8d5140':'#6d6258');roof.setAttribute('rotation','0 0 0');
+ box(home,(side<0?w/2+0.04:-w/2-0.04)+' '+(h*0.58)+' 0',[0.08,1.05,1.1],'#8bc8df');
+ box(home,(side<0?w/2+0.05:-w/2-0.05)+' '+(h*0.5)+' '+(d*0.27),[0.1,1.5,1.05],'#5d493b');
+ scenery.appendChild(home);
+ // Short front-yard fence sections.
+ for(let f=0;f<4;f++)box(home,(side<0?1:-1)*(w/2+1.3)+' 0.55 '+(-d/2+f*1.2),[0.12,1.1,0.12],'#e7e0cf');
+}
+for(let i=0;i<13;i++){
+ const side=i%2?-1:1,z=-18-i*36,x=side*8.2;
+ const pole=document.createElement('a-entity');pole.setAttribute('position',x+' 0 '+z);
+ box(pole,'0 3.4 0',[0.12,6.8,0.12],'#555b60');
+ box(pole,(side<0?0.75:-0.75)+' 6.55 0',[1.5,0.12,0.12],'#555b60');
+ box(pole,(side<0?1.35:-1.35)+' 6.4 0',[0.18,0.18,0.18],'#e9d7a1');
+ scenery.appendChild(pole);
+}
 const colors=['#e53935','#1976d2','#f5f5f5','#f9a825','#424242'],cars=[];
 for(let i=0;i<9;i++){const c=document.createElement('a-box');c.setAttribute('width','1.65');c.setAttribute('height','1.1');c.setAttribute('depth','3');c.setAttribute('color',colors[i%colors.length]);c.setAttribute('position',[-3.8,0,3.8][i%3]+' 0.62 '+(-35-i*42));traffic.appendChild(c);cars.push(c)}
 function bind(id,key){const e=document.getElementById(id);e.addEventListener('pointerdown',ev=>{ev.preventDefault();state[key]=true});['pointerup','pointercancel','pointerleave'].forEach(n=>e.addEventListener(n,ev=>{ev.preventDefault();state[key]=false}))}
