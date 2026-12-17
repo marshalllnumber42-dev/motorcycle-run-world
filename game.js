@@ -1,5 +1,5 @@
 (() => {
-const state={speed:0,distance:0,steer:0,gas:false,brake:false,rearBrake:false,left:false,right:false};
+const state={speed:0,distance:0,steer:0,gas:false,brake:false,rearBrake:false,left:false,right:false,throttle:0};
 let coins=Number(localStorage.getItem('mrwCoins')||0);if(!Number.isFinite(coins)||coins<0)coins=0;
 const coinText=document.querySelector("#coins");
 const vrMoneyTexts=[document.querySelector("#vr-money-first"),document.querySelector("#vr-money-third")];
@@ -24,7 +24,7 @@ const tutorialButton=document.querySelector("#tutorial-button");
 const tutorialPanels=[document.querySelector("#tutorial-panel-first"),document.querySelector("#tutorial-panel-third")];
 const tutorialMessages=[document.querySelector("#tutorial-message"),document.querySelector("#tutorial-message-third")];
 const tutorialSteps=[
- {text:"RIGHT TRIGGER: ACCELERATE",speech:"Welcome to Motorcycle Run World. Squeeze the trigger on your right controller to accelerate."},
+ {text:"TWIST RIGHT GRIP: THROTTLE",speech:"Welcome to Motorcycle Run World. Hold the right controller like a motorcycle handlebar and twist your wrist to roll on the throttle. Twist it back to slow down."},
  {text:"LEFT TRIGGER: BRAKE",speech:"Squeeze the trigger on your left controller to brake and slow down."},
  {text:"LEFT THUMBSTICK: STEER",speech:"Tilt the left thumbstick left or right to steer your motorcycle."},
  {text:"YOU'RE READY. ENJOY THE RIDE!",speech:"That's all you need to get started. Ride carefully and enjoy the city!"}
@@ -174,13 +174,17 @@ const keys={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'l
 window.addEventListener('keydown',e=>{if(keys[e.code]){state[keys[e.code]]=true;e.preventDefault()}});
 window.addEventListener('keyup',e=>{if(keys[e.code]){state[keys[e.code]]=false;e.preventDefault()}});
 window.addEventListener('blur',()=>{Object.keys(state).forEach(k=>{if(typeof state[k]==='boolean')state[k]=false})});
-let previous=performance.now();
+let previous=performance.now();\nlet xrSessionSeen=null;let rightGripNeutral=null;
 function tick(now){
  const dt=Math.min((now-previous)/1000,0.05);previous=now;
  // Quest Touch left trigger acts as the motorcycle's rear brake.
- const xrSession=scene.renderer&&scene.renderer.xr?scene.renderer.xr.getSession():null;
- state.rearBrake=false;state.left=false;state.right=false;
+ const xr=scene.renderer&&scene.renderer.xr;
+ const xrSession=xr?xr.getSession():null;
+ state.rearBrake=false;state.left=false;state.right=false;state.throttle=0;
+ if(xrSession!==xrSessionSeen){xrSessionSeen=xrSession;rightGripNeutral=null;}
  if(xrSession){
+  const frame=xr.getFrame&&xr.getFrame();
+  const refSpace=xr.getReferenceSpace&&xr.getReferenceSpace();
   for(const source of xrSession.inputSources){
    if(!source.gamepad)continue;
    const buttons=source.gamepad.buttons||[];
@@ -189,7 +193,29 @@ function tick(now){
     const axes=source.gamepad.axes||[];
     if(axes.length>=2){state.left=axes[0]<-0.22;state.right=axes[0]>0.22;}
    }
-   if(source.handedness==='right')state.gas=!!(buttons[0]&&(buttons[0].pressed||buttons[0].value>0.15));
+   if(source.handedness==='right'){
+    // Keep the trigger as a fallback; wrist twist adds the motorcycle-style throttle.
+    const trigger=buttons[0]?buttons[0].value:0;
+    if(frame&&refSpace&&source.gripSpace){
+     const pose=frame.getPose(source.gripSpace,refSpace);
+     if(pose&&pose.transform&&pose.transform.orientation){
+      const q=pose.transform.orientation;
+      if(!rightGripNeutral)rightGripNeutral={x:q.x,y:q.y,z:q.z,w:q.w};
+      const b=rightGripNeutral;
+      // Relative quaternion: inverse neutral grip multiplied by current grip.
+      const ix=-b.x,iy=-b.y,iz=-b.z,iw=b.w;
+      const dx=iw*q.x+ix*q.w+iy*q.z-iz*q.y;
+      const dy=iw*q.y-ix*q.z+iy*q.w+iz*q.x;
+      const dz=iw*q.z+ix*q.y-iy*q.x+iz*q.w;
+      const dw=iw*q.w-ix*q.x-iy*q.y-iz*q.z;
+      let angle=2*Math.atan2(dz,dw);
+      if(angle>Math.PI)angle-=Math.PI*2;
+      if(angle<-Math.PI)angle+=Math.PI*2;
+      state.throttle=clamp(angle*1.8,0,1);
+     }
+    }
+    state.gas=trigger>0.15||state.throttle>0.12;
+   }
   }
  }
  state.speed+=(state.gas?95:0)*dt;
