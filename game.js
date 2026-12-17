@@ -1,39 +1,16 @@
 (() => {
 const state={speed:0,distance:0,steer:0,gas:false,brake:false,rearBrake:false,left:false,right:false};
-const vipPrices={gold:100000,neon:200000,carbon:500000,ice:100000,purple:200000,flame:500000};
-const bikeColors={red:'#c62828',blue:'#1565c0',black:'#20252b',gold:'#e0ad25',neon:'#39ff88',carbon:'#555b66',ice:'#a9e9ff',purple:'#9c45d8',flame:'#ff542e'};
-const weeklyCatalog=[['gold','neon','carbon'],['ice','purple','flame']];
-const todayUTC=new Date();
-const mondayUTC=new Date(Date.UTC(todayUTC.getUTCFullYear(),todayUTC.getUTCMonth(),todayUTC.getUTCDate()));
-const daysSinceMonday=(mondayUTC.getUTCDay()+6)%7;
-mondayUTC.setUTCDate(mondayUTC.getUTCDate()-daysSinceMonday);
-const weekNumber=Math.floor(mondayUTC.getTime()/604800000);
-const featuredBikes=weeklyCatalog[((weekNumber%weeklyCatalog.length)+weeklyCatalog.length)%weeklyCatalog.length];
-const weeklyHeading=document.querySelector('.weekly-heading');
-if(weeklyHeading)weeklyHeading.textContent="THIS WEEK'S VIP BIKES · ROTATES MONDAYS";
 let coins=Number(localStorage.getItem('mrwCoins')||0);if(!Number.isFinite(coins)||coins<0)coins=0;
-let ownedBikes=JSON.parse(localStorage.getItem('mrwOwnedBikes')||'["red","blue","black"]');
-let selectedBike='red',paidMiles=0;
-const coinText=document.querySelector('#coins'),garageCoins=document.querySelector('#garage-coins'),shopMessage=document.querySelector('#shop-message');
-function saveShop(){localStorage.setItem('mrwCoins',String(coins));localStorage.setItem('mrwOwnedBikes',JSON.stringify(ownedBikes));coinText.textContent=Math.floor(coins).toLocaleString();garageCoins.textContent=Math.floor(coins).toLocaleString();}
-function refreshBikeButtons(){document.querySelectorAll('[data-bike]').forEach(button=>{const id=button.dataset.bike,price=vipPrices[id],owned=ownedBikes.includes(id),featured=!price||featuredBikes.includes(id);button.hidden=!featured&&!owned;button.classList.toggle('selected',id===selectedBike);button.classList.toggle('locked',!!price&&!owned);if(price)button.textContent=owned?id.toUpperCase()+' VIP · OWNED':id.toUpperCase()+' VIP · '+price.toLocaleString()+' COINS';});}
+const coinText=document.querySelector("#coins");
+function saveShop(){localStorage.setItem("mrwCoins",String(coins));coinText.textContent=Math.floor(coins).toLocaleString();}
 saveShop();
 const bike=document.querySelector('#bike'),rig=document.querySelector('#camera-rig'),traffic=document.querySelector('#traffic'),lines=document.querySelector('#road-lines'),scenery=document.querySelector('#scenery');
 const speedText=document.querySelector('#speed'),distanceText=document.querySelector('#distance');
 const scene=document.querySelector('a-scene');
 const firstCamera=document.querySelector('#first-camera'),thirdCamera=document.querySelector('#third-camera'),cockpit=document.querySelector('#cockpit');
-const cameraToggle=document.querySelector('#camera-toggle'),garage=document.querySelector('#garage'),garageOpen=document.querySelector('#garage-open'),rideButton=document.querySelector('#ride-button'),bikeBody=document.querySelector('#bike-body');
+const cameraToggle=document.querySelector('#camera-toggle');
 let thirdPerson=false;
 cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.setAttribute('camera','active',!thirdPerson);thirdCamera.setAttribute('camera','active',thirdPerson);cockpit.setAttribute('visible',!thirdPerson);cameraToggle.textContent=thirdPerson?'FIRST PERSON':'THIRD PERSON'});
-garageOpen.addEventListener('click',()=>{garage.classList.remove('hidden');state.gas=false;state.brake=false});
-rideButton.addEventListener('click',()=>garage.classList.add('hidden'));
-document.querySelectorAll('[data-bike]').forEach(button=>button.addEventListener('click',()=>{
- const id=button.dataset.bike,price=vipPrices[id]||0;
- if(!ownedBikes.includes(id)){
-  if(coins<price){shopMessage.textContent='This week's VIP bike costs '+price.toLocaleString()+' coins. You need '+(price-coins).toLocaleString()+' more.';return;}
-  coins-=price;ownedBikes.push(id);saveShop();shopMessage.textContent='VIP bike unlocked! It is now yours.';
- }
- selectedBike=id;bikeBody.setAttribute('color',bikeColors[id]);refreshBikeButtons();
 }));
 refreshBikeButtons();
 
