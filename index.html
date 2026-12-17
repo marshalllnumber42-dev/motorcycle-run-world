@@ -4,13 +4,17 @@
 <div id="hud"><div class="brand">MOTORCYCLE RUN WORLD</div><div id="mode-status">SOLO MODE · OFFLINE</div><div id="coin-display">COINS: <span id="coins">0</span></div><div class="stats"><span id="speed">0</span><small> MPH</small><span id="distance">0.0 mi</span></div><div id="message">W / ↑ GAS · S / ↓ BRAKE · A D / ← → STEER</div><div id="top-actions"><button id="camera-toggle">THIRD PERSON</button><button id="garage-open">GARAGE</button></div></div>
 <div id="controls"><button id="left" aria-label="Steer left">◀</button><button id="brake">BRAKE</button><button id="gas">GAS</button><button id="right" aria-label="Steer right">▶</button></div>
 <div id="garage" class="overlay"><div class="panel"><div class="garage-title">MOTORCYCLE GARAGE</div><p>SOLO MODE · Ride on your own and test your bike.</p><div class="bike-preview" id="bike-preview">🏍️</div><div class="coin-shop"><strong>YOUR COINS: <span id="garage-coins">0</span></strong><small>Earn 10 coins for every mile you ride.</small></div>
+<div class="weekly-heading">THIS WEEK'S VIP BIKES</div>
 <div class="bike-options">
 <button data-bike="red" class="selected">RED SPORT · FREE</button>
 <button data-bike="blue">BLUE SPORT · FREE</button>
 <button data-bike="black">BLACK SPORT · FREE</button>
-<button data-bike="gold" data-price="1500">GOLD VIP · 1,500</button>
-<button data-bike="neon" data-price="2500">NEON VIP · 2,500</button>
-<button data-bike="carbon" data-price="4000">CARBON VIP · 4,000</button>
+<button data-bike="gold">GOLD VIP</button>
+<button data-bike="neon">NEON VIP</button>
+<button data-bike="carbon">CARBON VIP</button>
+<button data-bike="ice">ICE VIP</button>
+<button data-bike="purple">PURPLE VIP</button>
+<button data-bike="flame">FLAME VIP</button>
 </div><p id="shop-message" aria-live="polite">Choose a free bike or unlock a VIP bike with coins.</p><button id="ride-button" class="primary">START SOLO RIDE</button></div></div>
 <a-scene embedded renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: true" background="color: #8bc8ed">
 <a-sky color="#8bc8ed"></a-sky><a-entity light="type: ambient; intensity: 0.8"></a-entity><a-entity light="type: directional; intensity: 0.8" position="-5 10 5"></a-entity>
