@@ -76,6 +76,46 @@ for(let i=0;i<13;i++){
  box(pole,(side<0?1.35:-1.35)+' 6.4 0',[0.18,0.18,0.18],'#e9d7a1');
  scenery.appendChild(pole);
 }
+// Modern downtown district inspired by the reference images.
+const towerColors=['#172638','#24364a','#303b4d','#3b3548','#1b3040'];
+const neonColors=['#ff3f9b','#35d9ff','#a78bfa','#ffb84d'];
+for(let block=0;block<18;block++){
+ const z=-22-block*27;
+ for(const side of [-1,1]){
+  const width=8+Math.random()*5,height=13+Math.random()*29,depth=13+Math.random()*7;
+  const x=side*(12+width/2+Math.random()*2);
+  const building=document.createElement('a-entity');
+  building.setAttribute('position',x+' '+(height/2)+' '+z);
+  box(building,'0 0 0',[width,height,depth],towerColors[block%towerColors.length]);
+  // Repeating lit windows create a contemporary downtown skyline.
+  const rows=Math.floor(height/2.4),cols=3;
+  for(let row=0;row<rows;row++)for(let col=0;col<cols;col++){
+   const wx=(col-(cols-1)/2)*(width/(cols+0.4));
+   const wy=-height/2+1.5+row*2.35;
+   const win=box(building,wx+' '+wy+' '+(depth/2+0.025),[1.05,1.15,0.06],(row+col+block)%4===0?'#ffcf82':'#62bde0');
+   win.setAttribute('material','emissive: #315b78; emissiveIntensity: 0.45; roughness: 0.35');
+  }
+  // Glowing storefront/sign band near street level.
+  const sign=box(building,'0 '+(-height/2+2.1)+' '+(depth/2+0.09),[width*0.78,0.65,0.12],neonColors[block%neonColors.length]);
+  sign.setAttribute('material','emissive: '+neonColors[block%neonColors.length]+'; emissiveIntensity: 0.8');
+  scenery.appendChild(building);
+  // Sidewalk edge, street trees and contemporary lamp posts.
+  const sidewalk=box(building,(side<0?-1:1)*(width/2+1.1)+' '+(-height/2-6.9)+' 0',[2.2,0.25,depth+1],'#858b91');
+  const pole=document.createElement('a-entity');pole.setAttribute('position',(side<0?-1:1)*(width/2+2.2)+' '+(-height/2-3.5)+' '+(depth/2-1));
+  box(pole,'0 3.5 0',[0.13,7,0.13],'#252c35');
+  box(pole,(side<0?0.65:-0.65)+' 6.8 0',[1.3,0.12,0.12],'#252c35');
+  const lamp=box(pole,(side<0?1.2:-1.2)+' 6.65 0',[0.32,0.16,0.32],'#fff0c2');
+  lamp.setAttribute('material','emissive: #ffe2a1; emissiveIntensity: 0.9');
+  scenery.appendChild(pole);
+ }
+}
+// A few cross-street zebra crossings add recognizable city intersections.
+for(let crossing=0;crossing<5;crossing++){
+ const z=-115-crossing*95;
+ for(let stripe=0;stripe<8;stripe++){
+  const mark=box(lines,(-4.7+stripe*1.35)+' 0.105 '+z,[0.72,0.035,4.2],'#e8edf2');
+ }
+}
 const colors=['#e53935','#1976d2','#f5f5f5','#f9a825','#424242'],cars=[];
 for(let i=0;i<9;i++){const c=document.createElement('a-box');c.setAttribute('width','1.65');c.setAttribute('height','1.1');c.setAttribute('depth','3');c.setAttribute('color',colors[i%colors.length]);c.setAttribute('position',[-3.8,0,3.8][i%3]+' 0.62 '+(-35-i*42));traffic.appendChild(c);cars.push(c)}
 function bind(id,key){const e=document.getElementById(id);e.addEventListener('pointerdown',ev=>{ev.preventDefault();state[key]=true});['pointerup','pointercancel','pointerleave'].forEach(n=>e.addEventListener(n,ev=>{ev.preventDefault();state[key]=false}))}
