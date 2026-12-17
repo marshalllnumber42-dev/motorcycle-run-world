@@ -41,9 +41,10 @@ function advanceTutorial(){
  if(tutorialIndex>=tutorialSteps.length){tutorialPanels.forEach(panel=>{if(panel)panel.setAttribute("visible",false);});if("speechSynthesis" in window)window.speechSynthesis.cancel();tutorialIndex=0;return;}
  showTutorialStep();
 }
-tutorialButton.addEventListener("click",()=>{tutorialIndex=0;showTutorialStep();});
+if(tutorialButton)tutorialButton.addEventListener("click",()=>{tutorialIndex=0;showTutorialStep();});
 window.addEventListener("keydown",e=>{if(e.code==="Enter"&&tutorialPanels.some(p=>p&&p.getAttribute("visible")))advanceTutorial();});
-\nconst clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function box(parent,pos,size,color){const e=document.createElement('a-box');e.setAttribute('position',pos);e.setAttribute('width',size[0]);e.setAttribute('height',size[1]);e.setAttribute('depth',size[2]);e.setAttribute('color',color);parent.appendChild(e);return e}
 // Multi-route road system: sweeping bends, junctions and side streets.
 const roadSegments=[];
@@ -174,7 +175,8 @@ const keys={ArrowUp:'gas',KeyW:'gas',ArrowDown:'brake',KeyS:'brake',ArrowLeft:'l
 window.addEventListener('keydown',e=>{if(keys[e.code]){state[keys[e.code]]=true;e.preventDefault()}});
 window.addEventListener('keyup',e=>{if(keys[e.code]){state[keys[e.code]]=false;e.preventDefault()}});
 window.addEventListener('blur',()=>{Object.keys(state).forEach(k=>{if(typeof state[k]==='boolean')state[k]=false})});
-let previous=performance.now();\nlet xrSessionSeen=null;let rightGripNeutral=null;
+let previous=performance.now();
+let xrSessionSeen=null;let rightGripNeutral=null;
 function tick(now){
  const dt=Math.min((now-previous)/1000,0.05);previous=now;
  // Quest Touch left trigger acts as the motorcycle's rear brake.
