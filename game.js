@@ -2,7 +2,8 @@
 const state={speed:0,distance:0,steer:0,gas:false,brake:false,rearBrake:false,left:false,right:false};
 let coins=Number(localStorage.getItem('mrwCoins')||0);if(!Number.isFinite(coins)||coins<0)coins=0;
 const coinText=document.querySelector("#coins");
-function saveShop(){localStorage.setItem("mrwCoins",String(coins));coinText.textContent=Math.floor(coins).toLocaleString();}
+const vrMoneyTexts=[document.querySelector("#vr-money-first"),document.querySelector("#vr-money-third")];
+function saveShop(){localStorage.setItem("mrwCoins",String(coins));const amount=Math.floor(coins).toLocaleString();coinText.textContent=amount;vrMoneyTexts.forEach(el=>{if(el)el.setAttribute("value","CASH  $"+amount);});}
 saveShop();
 const bike=document.querySelector('#bike'),rig=document.querySelector('#camera-rig'),traffic=document.querySelector('#traffic'),lines=document.querySelector('#road-lines'),scenery=document.querySelector('#scenery');
 const speedText=document.querySelector('#speed'),distanceText=document.querySelector('#distance');
