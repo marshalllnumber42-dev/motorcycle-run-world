@@ -1,8 +1,30 @@
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Arial,sans-serif;background:#111}a-scene{width:100%;height:100%}#hud{position:fixed;z-index:5;top:14px;left:14px;right:14px;color:white;text-shadow:0 2px 5px #000;pointer-events:none}.brand{font-weight:900;letter-spacing:2px;font-size:clamp(14px,3vw,22px)}.stats{display:flex;align-items:baseline;gap:7px;margin-top:8px;font-weight:bold}#speed{font-size:34px}.stats small{font-size:12px}#distance{margin-left:16px;font-size:15px}#message{margin-top:8px;font-size:12px}#top-actions{display:flex;gap:8px;margin-top:10px;pointer-events:auto}button{cursor:pointer}#top-actions button,.bike-options button{border:1px solid #ffffff88;border-radius:10px;padding:10px 13px;color:white;background:#111d;font-weight:800;touch-action:manipulation}#controls{position:fixed;z-index:6;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;padding:0 12px}#controls button{border:2px solid #ffffff88;border-radius:14px;min-width:58px;min-height:58px;color:white;background:#111c;font-weight:900;touch-action:none}#controls button:active,#top-actions button:active{background:#c62828}#gas,#brake{min-width:78px}.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#07101dcc;padding:18px}.overlay.hidden{display:none}.panel{width:min(440px,100%);padding:24px;border:1px solid #ffffff55;border-radius:20px;background:#17212af2;color:white;text-align:center;box-shadow:0 16px 50px #0008}.garage-title{font-size:23px;font-weight:900;letter-spacing:1px}.panel p{color:#cbd5df}.bike-preview{font-size:72px;margin:14px}.bike-options{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.bike-options button{font-size:11px}.bike-options button.selected{background:#c62828;border-color:white}.primary{margin-top:22px;width:100%;padding:15px;border:0;border-radius:12px;background:#e53935;color:white;font-size:16px;font-weight:900}@media(max-width:520px){#message{max-width:90%;line-height:1.4}#controls{gap:7px}#controls button{min-width:52px;min-height:54px}}
-#mode-status{display:inline-block;margin-top:5px;padding:5px 9px;border:1px solid #ffffff66;border-radius:8px;background:#111b;color:#d9f5df;font-size:10px;font-weight:900;letter-spacing:1.2px}
-#coin-display{display:inline-block;margin-top:5px;margin-left:8px;padding:5px 9px;border:1px solid #f5c54288;border-radius:8px;background:#111b;color:#ffe28a;font-size:11px;font-weight:900}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#080d16}
+a-scene{width:100%;height:100%}
+#hud{position:fixed;z-index:5;top:16px;left:16px;right:16px;color:#f5f8ff;text-shadow:0 2px 12px #000b;pointer-events:none}
+.brand{font-weight:950;letter-spacing:2.8px;font-size:clamp(14px,2.6vw,21px);text-transform:uppercase}
+.stats{display:flex;align-items:baseline;gap:8px;margin-top:13px;font-weight:800}
+#speed{font-size:clamp(36px,6vw,54px);line-height:1;letter-spacing:-2px}
+.stats small{font-size:11px;letter-spacing:1.5px;color:#c5d2e3}
+#distance{margin-left:12px;font-size:14px;color:#dce8f8}
+#message{margin-top:9px;font-size:11px;letter-spacing:.5px;color:#dce8f8}
+#top-actions{display:flex;gap:8px;margin-top:12px;pointer-events:auto}
+button{cursor:pointer;font-family:inherit}
+#top-actions button,.bike-options button{border:1px solid #91b8e866;border-radius:12px;padding:10px 14px;color:#f5f8ff;background:linear-gradient(145deg,#17263be8,#0b1424e8);font-weight:850;letter-spacing:.5px;box-shadow:0 8px 24px #0005;backdrop-filter:blur(14px);touch-action:manipulation}
+#controls{position:fixed;z-index:6;bottom:max(20px,env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;padding:0 14px}
+#controls button{border:1px solid #b9d8ff88;border-radius:18px;min-width:62px;min-height:60px;color:#fff;background:linear-gradient(145deg,#1b2c43ef,#0a1425ed);font-weight:950;letter-spacing:.7px;box-shadow:0 10px 28px #0008;backdrop-filter:blur(14px);touch-action:none}
+#controls button:active,#top-actions button:active{transform:translateY(2px);background:linear-gradient(145deg,#1767a8,#123b68)}
+#gas{border-color:#58d6a5aa;background:linear-gradient(145deg,#12684fef,#073b35ef);min-width:82px}
+#brake{border-color:#ff9b8baa;background:linear-gradient(145deg,#853c45ef,#4b202bef);min-width:82px}
+.overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#07101dcc;padding:18px}.overlay.hidden{display:none}
+.panel{width:min(440px,100%);padding:24px;border:1px solid #91b8e855;border-radius:24px;background:linear-gradient(145deg,#1a2b40f5,#0a1424f5);color:white;text-align:center;box-shadow:0 24px 70px #000a;backdrop-filter:blur(18px)}
+.garage-title{font-size:23px;font-weight:950;letter-spacing:1px}.panel p{color:#cbd8e8}.bike-preview{font-size:72px;margin:14px}
+.bike-options{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.bike-options button{font-size:11px;margin:2px}
+.bike-options button.selected{background:#1267a8;border-color:#a9dcff}.bike-options button.locked{border-color:#d5a52a;color:#ffe28a}
+.primary{margin-top:22px;width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(110deg,#16a879,#0878b8);color:white;font-size:16px;font-weight:950;letter-spacing:.7px;box-shadow:0 10px 30px #0878b855}
+#mode-status{display:inline-block;margin-top:7px;padding:6px 10px;border:1px solid #7ddbb477;border-radius:9px;background:#09251fe8;color:#a9f5d6;font-size:10px;font-weight:900;letter-spacing:1.1px}
+#coin-display{display:inline-block;margin-top:7px;margin-left:8px;padding:6px 10px;border:1px solid #f5c54288;border-radius:9px;background:#28200fe8;color:#ffe28a;font-size:11px;font-weight:900}
 .coin-shop{display:flex;flex-direction:column;gap:5px;margin:10px 0;color:#ffe28a}.coin-shop small{color:#cbd5df;font-size:11px}
-.bike-options button{margin:2px}.bike-options button.locked{border-color:#d5a52a;color:#ffe28a}.bike-options button.selected{background:#c62828;border-color:white}
-#shop-message{min-height:18px;font-size:12px;color:#ffe28a}
-
-.weekly-heading{margin:14px 0 7px;color:#ffe28a;font-size:12px;font-weight:900;letter-spacing:1px}.bike-options button[hidden]{display:none}
+#shop-message{min-height:18px;font-size:12px;color:#ffe28a}.weekly-heading{margin:14px 0 7px;color:#ffe28a;font-size:12px;font-weight:900;letter-spacing:1px}
+.bike-options button[hidden]{display:none}
+@media(max-width:520px){#message{max-width:90%;line-height:1.5}#controls{gap:7px}#controls button{min-width:54px;min-height:56px;border-radius:15px}}
