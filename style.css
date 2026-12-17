@@ -4,3 +4,5 @@
 .coin-shop{display:flex;flex-direction:column;gap:5px;margin:10px 0;color:#ffe28a}.coin-shop small{color:#cbd5df;font-size:11px}
 .bike-options button{margin:2px}.bike-options button.locked{border-color:#d5a52a;color:#ffe28a}.bike-options button.selected{background:#c62828;border-color:white}
 #shop-message{min-height:18px;font-size:12px;color:#ffe28a}
+
+.weekly-heading{margin:14px 0 7px;color:#ffe28a;font-size:12px;font-weight:900;letter-spacing:1px}.bike-options button[hidden]{display:none}
