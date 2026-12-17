@@ -11,8 +11,7 @@ const firstCamera=document.querySelector('#first-camera'),thirdCamera=document.q
 const cameraToggle=document.querySelector('#camera-toggle');
 let thirdPerson=false;
 cameraToggle.addEventListener('click',()=>{thirdPerson=!thirdPerson;firstCamera.setAttribute('camera','active',!thirdPerson);thirdCamera.setAttribute('camera','active',thirdPerson);cockpit.setAttribute('visible',!thirdPerson);cameraToggle.textContent=thirdPerson?'FIRST PERSON':'THIRD PERSON'});
-}));
-refreshBikeButtons();
+;
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function box(parent,pos,size,color){const e=document.createElement('a-box');e.setAttribute('position',pos);e.setAttribute('width',size[0]);e.setAttribute('height',size[1]);e.setAttribute('depth',size[2]);e.setAttribute('color',color);parent.appendChild(e);return e}
